@@ -219,7 +219,7 @@ function M.highlight_node_at_cursor(repl, side)
     -- Uses anonymous namespace to avoid conflict with defer_fn
     local ns = vim.api.nvim_create_namespace('')
     local range = to_hl(repl, side)
-    vim.highlight.range(0, ns, hl_group, range[1], range[2])
+    pcall(vim.highlight.range, 0, ns, hl_group, range[1], range[2])
 
     vim.defer_fn(function()
       vim.api.nvim_buf_clear_namespace(0, ns, 1, -1)

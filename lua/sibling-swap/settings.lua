@@ -84,7 +84,7 @@ M.settings = DEFAUTL_SETTINGS
 M._set_keymaps = function()
   for keymap, action in pairs(M.settings.keymaps) do
     vim.keymap.set(
-      'n',
+      { 'n', 'x' },
       keymap,
       require('sibling-swap')[action],
       { desc = 'sibling-swap: ' .. action }

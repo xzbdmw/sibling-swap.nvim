@@ -8,6 +8,12 @@ end
 
 local M = {}
 
+local function get_marks(bufnr)
+  local pos_start = vim.api.nvim_buf_get_mark(bufnr, '[')
+  local pos_finish = vim.api.nvim_buf_get_mark(bufnr, ']')
+  return pos_start[1], pos_start[2], pos_finish[1], pos_finish[2]
+end
+
 ---Swaps the node under the cursor with the (left/right) sibling
 ---@param side string left/right
 ---@param swap_unnamed? boolean Swap operator to opposite
@@ -15,9 +21,19 @@ function M.swap_with(side, swap_unnamed)
   swap_unnamed = swap_unnamed or false
 
   local parser = vim.treesitter.get_parser(0)
-  parser:parse(true)
+  local root = parser:parse(true)[1]:root()
 
-  local node = ts_utils.get_node_at_cursor(0, settings.ignore_injected_langs)
+  local mode = vim.fn.mode()
+  if 'v' == mode or mode == 'V' then
+  end
+  local csrow, cscol, cerow, cecol = get_marks(0)
+  -- stylua: ignore
+  -- print([==[M.swap_with#if csrow, cscol, cerow, cecol:]==], vim.inspect({ csrow = csrow - 1, cscol = cscol +1, cerow = cerow - 1, cecol = cecol + 1 })) -- __AUTO_GENERATED_PRINT_VAR_END__
+
+  local node =
+    root:named_descendant_for_range(csrow - 1, cscol + 1, cerow - 1, cecol)
+  -- __AUTO_GENERATED_PRINT_VAR_START__
+  -- print([==[M.swap_with {node:range()}:]==], vim.inspect({ node:range() })) -- __AUTO_GENERATED_PRINT_VAR_END__
   if not node then
     return
   end
