@@ -12,6 +12,16 @@ local function with_dot_repeat(side, swap_unnamed)
   vim.api.nvim_feedkeys(vim.v.count1 .. 'g@l', 'nix', true)
 end
 
+local function with_dot_repeat_visual(side, swap_unnamed)
+  _G.__sibling_swap = function()
+    for _ = 1, vim.v.count1 do
+      require('sibling-swap.swap').swap_with_visual(side, swap_unnamed)
+    end
+  end
+  vim.opt.operatorfunc = 'v:lua.__sibling_swap'
+  vim.api.nvim_feedkeys(vim.v.count1 .. 'g@l', 'nix', true)
+end
+
 ---Swap node with left-side sibling
 M.swap_with_left = function()
   with_dot_repeat('left')
@@ -30,6 +40,25 @@ end
 ---Swap node with right-side sibling and replace operator to opposite
 M.swap_with_right_with_opp = function()
   with_dot_repeat('right', true)
+end
+
+M.swap_with_left_visual = function()
+  with_dot_repeat_visual('left')
+end
+
+---Swap node with right-side sibling
+M.swap_with_right_visual = function()
+  with_dot_repeat_visual('right')
+end
+
+---Swap node with left-side sibling and replace operator to opposite
+M.swap_with_left_with_opp_visual = function()
+  with_dot_repeat_visual('left', true)
+end
+
+---Swap node with right-side sibling and replace operator to opposite
+M.swap_with_right_with_opp_visual = function()
+  with_dot_repeat_visual('right', true)
 end
 
 ---Setup `sibling-swap.nvim`
